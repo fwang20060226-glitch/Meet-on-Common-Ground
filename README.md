@@ -1,35 +1,33 @@
 # Meet on Common Ground
 
-**Can two people find each other without seeing or speaking to one another?**
+**How do you find someone you can’t see, in a room you never enter?**
 
-One person walks across a golden landscape called *Dirt*. In another room, someone else explores *Grass*. Each can hear clues about the other’s position. Neither can see the other’s screen.
+Two people take part in this TouchDesigner installation, **one in each of two separate rooms**. In Room A, one person walks across a projection of golden soil called *Dirt*. In Room B, the other explores a green landscape called *Grass*. They can’t see each other or speak to each other. As they walk, each hears a changing sound that gives them clues about where the other person is.
 
-[Watch the installation and read the process journal](https://dems.asc.ohio-state.edu/index.php/cycle-2-meet-on-common-ground-finding-connection-through-movement/) · [Download the TouchDesigner project](https://github.com/fwang20060226-glitch/Meet-on-Common-Ground/raw/refs/heads/main/Meet_on_Common_Ground_Encounter_Final.1.toe)
+[Watch the installation and read the process journal](https://dems.asc.ohio-state.edu/index.php/cycle-2-meet-on-common-ground-finding-connection-through-movement/) · [Download the final TouchDesigner project](https://github.com/fwang20060226-glitch/Meet-on-Common-Ground/raw/refs/heads/main/Meet_on_Common_Ground_Encounter_Final.toe)
 
-## What happens when they meet?
+## How two people meet across rooms
 
-The search starts once both people have taken a step. Their rooms share a virtual map, but only part of the two landscapes overlaps. The location of that overlap changes from round to round.
+An Orbbec depth sensor in each room tracks one person’s position on the floor. TouchDesigner maps both floors onto the same virtual space. Once both people have moved, the search begins. There’s no countdown. Each person can take a step, stop to listen and change direction.
 
-When the two people find each other, a chord sounds in both rooms. Gold rings spread across the ground, and green and gold textures begin to mix. The two participants can keep walking and see how their movements shape the same landscape.
+**The two people stay in their own rooms for the entire experience.** When their positions on the shared map are close enough for about 1.2 seconds, a chord sounds in both rooms. Golden rings spread across the projections. The soil and grass gradually merge into a single landscape that both people can continue to shape.
 
-## Try both rooms on one keyboard
+## Setting up the two-room installation
 
-Open `Meet_on_Common_Ground_Encounter_Final.1.toe` in TouchDesigner and start the timeline. The saved project expects depth cameras. To explore the interaction without them, select `/project1/shared_plane` and use its custom parameters.
+The final project is `Meet_on_Common_Ground_Encounter_Final.toe`, saved in TouchDesigner 2025.33230 on Windows. Each room needs a clear walking area, an Orbbec depth sensor, a projector and its own audio output.
 
-1. On **Play**, set **运行方式** to **单机双画面 / Split**.
-2. On both **DIRT** and **GRASS**, set **玩家输入** to **键盘 / Keyboard**.
-3. Back on **Play**, click **打开游戏画面** to open the preview. Move both players to begin.
+One way to run the installation is to use two computers on the same local network. Open the project on both, start the timeline and select `/project1/shared_plane`.
 
-| Player | Move | Call the other player |
+| Setting | Room A · Dirt | Room B · Grass |
 | --- | --- | --- |
-| Dirt | `W` `A` `S` `D` | `Q` |
-| Grass | `I` `J` `K` `L` | `U` |
+| **Play** → **运行方式** | 教室 A / Host | 教室 B / Join |
+| **Network** | Check the game port | Enter Room A’s local IPv4 address and match its game port |
+| **玩家输入** | DIRT → Orbbec / Ground | GRASS → Orbbec / Ground |
+| **Projection** | Send view A to the Dirt projector | Send view B to the Grass projector |
 
-## Building the installation
+Calibrate each floor with the walking area empty. During setup, we could see the depth feed from the second room even when the tracker couldn’t identify the floor. Adjusting the camera angle so the sensor could see a broad patch of floor was an important check.
 
-We used two Orbbec depth sensors, projectors and separate audio outputs. TouchDesigner maps each person’s position on the floor into the shared space. We tested NDI to carry media between rooms. We saved this version in TouchDesigner 2025.33230 on Windows.
-
-During setup, we could see the depth feed from the second room, yet the tracker could not find the floor. Before calibrating, check the camera angle, clear the tracking area and make sure the sensor can see a broad patch of floor in each room.
+Before inviting participants in, have one person walk in each room. Check that each projection follows the right person and each room receives its own sound cues. Test the encounter by standing at corresponding positions on the two floors.
 
 ## Why I removed the countdown
 
@@ -42,3 +40,19 @@ I also took out the timer. Watching the installation in the Motion Lab, I kept n
 **Freya Wang and Shihua Wang** · ACCAD, The Ohio State University
 
 Shihua built the initial Dirt and Grass environments and developed their particle behavior. I focused on the interaction sequence, movement confirmation and encounter feedback. We tested the installation together, troubleshooting sensor calibration, projection and communication between rooms.
+
+<details>
+<summary>Optional keyboard test on one computer</summary>
+
+Use this preview to check the interaction logic without the two-room equipment.
+
+1. On `/project1/shared_plane`, set **Play → 运行方式** to **单机双画面 / Split**.
+2. On **DIRT** and **GRASS**, set **玩家输入** to **键盘 / Keyboard**.
+3. On **Play**, click **打开游戏画面**. Move both players to begin.
+
+| Player | Move | Call the other player |
+| --- | --- | --- |
+| Dirt | `W` `A` `S` `D` | `Q` |
+| Grass | `I` `J` `K` `L` | `U` |
+
+</details>
